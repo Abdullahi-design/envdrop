@@ -1,0 +1,124 @@
+{
+  "name": "envdrop",
+  "displayName": "EnvDrop",
+  "description": "Share .env files securely over Bluetooth. No servers, no cloud.",
+  "version": "0.1.0",
+  "publisher": "envdrop",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "env",
+    "bluetooth",
+    "ble",
+    "share",
+    "security",
+    "dotenv"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "envdrop.send",
+        "title": "Share via EnvDrop",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "envdrop.receive",
+        "title": "EnvDrop: Start Receiving"
+      },
+      {
+        "command": "envdrop.toggle",
+        "title": "EnvDrop: Toggle Bluetooth"
+      },
+      {
+        "command": "envdrop.history",
+        "title": "EnvDrop: Transfer History"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "envdrop.send",
+          "when": "resourceFilename =~ /^\\.env/",
+          "group": "envdrop@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "EnvDrop",
+      "properties": {
+        "envdrop.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-start BLE advertising when VS Code opens"
+        },
+        "envdrop.deviceName": {
+          "type": "string",
+          "default": "",
+          "description": "Display name shown to nearby peers (defaults to OS hostname)"
+        },
+        "envdrop.trustedDevices": {
+          "type": "array",
+          "default": [],
+          "description": "Public key fingerprints of trusted devices (auto-accept transfers)"
+        },
+        "envdrop.allowedPatterns": {
+          "type": "array",
+          "default": [
+            ".env",
+            ".env.*",
+            ".env.local",
+            ".env.development",
+            ".env.production"
+          ],
+          "description": "File patterns allowed for sharing"
+        },
+        "envdrop.saveLocation": {
+          "type": "string",
+          "enum": [
+            "projectRoot",
+            "ask"
+          ],
+          "default": "projectRoot",
+          "description": "Where to save received .env files"
+        },
+        "envdrop.showKeyPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show key names preview before accepting a transfer"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "vsce package",
+    "rebuild": "electron-rebuild -f -w @stoprocent/noble @stoprocent/bleno"
+  },
+  "dependencies": {
+    "@stoprocent/noble": "^1.15.0",
+    "@stoprocent/bleno": "^0.7.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  }
+}

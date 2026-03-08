@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Packaged extension
+*.vsix
+
+# Native module build artifacts
+build/
+prebuilds/
+*.node
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment files (ironic, but yes)
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.vscode/launch.json
+!.vscode/launch.json.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Misc
+.npm
+.eslintcache
